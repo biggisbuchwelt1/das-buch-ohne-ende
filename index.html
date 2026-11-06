@@ -1,55 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-  <meta name="googlebot" content="noindex, nofollow">
-  <title>Das Buch ohne Ende</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(ellipse, #302018, #080606 75%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Georgia, serif;
-      color: #e8c88e;
-    }
-
-    .buch {
-      width: min(82vw, 480px);
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .buch img {
-      width: 100%;
-      display: block;
-      border-radius: 8px;
-      box-shadow: 0 20px 65px #000;
-      transition: transform 0.6s ease;
-    }
-
-    .buch img:hover {
-      transform: scale(1.035);
-    }
-
-    .hinweis {
-      margin-top: 20px;
-      font-size: 17px;
-      letter-spacing: 2px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="googlebot" content="noindex,nofollow">
+<title>Das Buch ohne Ende</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse,#342218,#080606 78%);color:#e9d0a2;font-family:Georgia,serif;display:grid;place-items:center;overflow-x:hidden}.stage{text-align:center;width:min(96vw,960px);padding:24px 8px}.book{position:relative;margin:auto;width:min(82vw,430px);aspect-ratio:3/4;perspective:1800px;transition:width .9s ease}.book.open{width:min(94vw,820px)}.spread{position:absolute;inset:0;display:flex;opacity:0;transition:opacity .3s .35s;box-shadow:0 15px 55px #000a;border-radius:8px;overflow:hidden;background:#c8a675}.book.open .spread{opacity:1}.page{width:50%;padding:clamp(12px,3vw,36px);background:linear-gradient(100deg,#b99562,#e8d3a4 15%,#e6ce9b 80%,#ad895b);color:#4b2b19;display:flex;align-items:center;justify-content:center;flex-direction:column;border:1px solid #8c683f}.page.right{background:linear-gradient(90deg,#a78452,#e5cc9a 15%,#e9d7ad 85%,#bb9660)}.page h2{font-size:clamp(15px,3vw,29px);font-weight:normal}.page p{font-size:clamp(12px,1.8vw,17px);line-height:1.5}.cover{position:absolute;inset:0;z-index:2;transform-origin:left center;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .4s 1s;backface-visibility:hidden;cursor:pointer;border:0;padding:0;background:none;width:100%;height:100%;box-shadow:0 20px 55px #000b;border-radius:7px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.book.open .cover{transform:rotateY(-155deg);opacity:0;pointer-events:none}.hint{margin:24px auto 0;letter-spacing:1.5px;font-size:clamp(14px,2vw,18px)}.book.open~.hint{display:none}.reset{margin-top:18px;background:transparent;color:#e9d0a2;border:1px solid #b99a64;border-radius:30px;padding:10px 22px;cursor:pointer}.reset[hidden]{display:none}@media(prefers-reduced-motion:reduce){.cover,.book,.spread{transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <div class="buch">
-    <img
-      src="Verzaubertes Lederbuch mit BK-Monogramm.png"
-      alt="Das Buch ohne Ende">
-    <div class="hinweis">Berühre das Buch ...</div>
-  </div>
+<main class="stage">
+<div class="book" id="book">
+<div class="spread" aria-label="Aufgeschlagenes Buch"><section class="page"><h2>Das Buch ohne Ende</h2><p>Jede Geschichte beginnt mit einer Seite …</p></section><section class="page right"><h2>Willkommen</h2><p>Hier werden bald Geheimnisse verborgen sein.</p></section></div>
+<button class="cover" id="cover" aria-label="Buch öffnen"><img src="Verzaubertes Lederbuch mit BK-Monogramm.png" alt="Antikes Lederbuch mit goldenem BK-Monogramm"></button>
+</div>
+<p class="hint" id="hint">Berühre das Buch …</p>
+<button class="reset" id="reset" hidden>Buch schließen</button>
+</main>
+<script>
+const book=document.getElementById('book');const cover=document.getElementById('cover');const reset=document.getElementById('reset');const hint=document.getElementById('hint');
+cover.addEventListener('click',()=>{book.classList.add('open');reset.hidden=false;hint.hidden=true;});
+reset.addEventListener('click',()=>{book.classList.remove('open');reset.hidden=true;hint.hidden=false;});
+</script>
 </body>
 </html>
