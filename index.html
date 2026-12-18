@@ -190,7 +190,6 @@
 .page:has(.oma-archiv) .oma-archiv{bottom:47px; padding-bottom:15px;scrollbar-color:#9a774b #e8d5b2;scrollbar-width:auto}
 .page:has(.oma-archiv) .page-tap{bottom:7px;z-index:8;background:#f2dfb9;border:1px solid #88663e;box-shadow:0 1px 4px #60432455}
 .page:has(.oma-archiv) .page-number{bottom:16px;z-index:7}
-.oma-scroll-cue{position:sticky;bottom:-15px;margin:14px -10px -15px;padding:8px 5px 10px;text-align:center;font:italic 12px Georgia,serif;color:#60401f;background:linear-gradient(to bottom,#e7d2ae44,#e7d2aef2 40%);pointer-events:none}
 .oma-archiv p{font-size:clamp(11px,1.13vw,15px);line-height:1.5}
 </style>
 <style>
@@ -328,6 +327,41 @@
 .cover-release{position:relative;z-index:2;color:#59351d;text-align:center;font:italic clamp(11px,1.3vw,16px)/1.2 Georgia,serif;padding:2px 0 0}
 .cover-release span{white-space:nowrap;font-weight:bold}
 @media(max-width:600px){.cover-release{font-size:11px;line-height:1.15}.chapter-blurb p{font-size:11px;line-height:1.35}}
+</style>
+<style>
+/* Scrollen auf kleinen Displays: stets den gesamten Seiteninhalt erreichen.
+   Die Blätter-Schaltflächen bleiben in ihrem eigenen unteren Rand. */
+.page { justify-content:safe center; }
+.page:has(.music-manuscript) {
+  padding:0 0 34px!important; overflow:hidden;
+  justify-content:flex-start;align-items:stretch;
+}
+.page .music-manuscript {
+  flex:1 1 0; min-height:0; height:100%; overflow-x:hidden; overflow-y:auto;
+  padding-bottom:22px; scrollbar-width:thin; scrollbar-color:#b99767 transparent;
+  touch-action:pan-y;
+}
+.page .music-manuscript>* {flex-shrink:0}
+.page .music-tracks {flex:none;min-height:auto;overflow:visible;padding-bottom:8px}
+.page .music-track {flex-shrink:0;overflow-wrap:anywhere}
+.page .music-foot {margin-top:0}
+.page .music-manuscript::after {display:none}
+.page .music-manuscript::before {pointer-events:none}
+.page .oma-archiv,.page .history-page,.page .ganymed-page,.page .garten-page,
+.page .chapter-blurb,.letter-body {touch-action:pan-y;overflow-wrap:anywhere}
+.page .history-page>*,.page .ganymed-page>*,.page .garten-page:not(.garten-tour)>* {flex-shrink:0}
+.page .ganymed-illustration {justify-content:safe center}
+.page .chapter-blurb {justify-content:safe center}
+@media(max-width:600px){
+  .page .music-manuscript {padding:9px 7px 12px}
+  .page .music-sigil {font-size:15px;margin-bottom:3px}
+  .page .music-heading {font-size:15px}
+  .page .music-subtitle {font-size:10px;line-height:1.35}
+  .page .music-track {gap:4px;padding:6px 4px;min-height:32px}
+  .page .music-note {flex-basis:18px;width:18px;height:18px;font-size:12px}
+  .page .music-out {font-size:10px}
+  .page .oma-archiv {padding-left:9px;padding-right:9px}
+}
 </style>
 </head>
 <body>
@@ -536,7 +570,7 @@ function pageHTML(index){
   if(p?.type==="chapter-blurb")return '<article class="chapter-blurb"><div class="blurb-mark" aria-hidden="true">❧</div>'+chapterBlurbs[p.coverWorld].map(t=>'<p>'+escapeHTML(t)+'</p>').join('')+'</article>';
  if(p?.type==="chapter-cover"&&p.coverWorld==="toechter")return '<div class="dated-cover"><img class="chapter-cover" src="'+chapterCovers[p.coverWorld]+'" alt="Die Töchter von Valaris – Livias Aufstieg"><div class="cover-release">Erscheint am <span>13.02.2027</span></div></div>';
  if(p?.type==="chapter-cover")return '<img class="chapter-cover" src="'+chapterCovers[p.coverWorld]+'" alt="'+escapeHTML(p.titel)+(p.coverWorld==="lilith"?" – Veröffentlichung geplant für Frühjahr 2028":"")+'">';
- if(p&&p.omaArtikel){const paras=p.omaAbschnitte.map(s=>'<p>'+escapeHTML(s)+'</p>').join('');const photo=p.omaFoto?'<img class="oma-photo" src="'+p.omaFoto+'" alt="Historisches Familienfoto">':'';const bg=p.omaHintergrund?'<img class="archiv-memory-bg" src="'+p.omaHintergrund+'" alt="" aria-hidden="true">':'';return '<article class="oma-archiv">'+bg+((p.titel==='Die Frau hinter Livia'||p.titel==='Die Menschen hinter Valaris')?'<h2 class="oma-title">'+escapeHTML(p.titel)+'</h2>':'')+(p.omaUntertitel?'<div class="oma-sub">'+escapeHTML(p.omaUntertitel)+'</div>':'')+photo+paras+'<div class="oma-ornament">❦</div><div class="oma-scroll-cue">↓ Zum Weiterlesen scrollen</div></article>';}
+ if(p&&p.omaArtikel){const paras=p.omaAbschnitte.map(s=>'<p>'+escapeHTML(s)+'</p>').join('');const photo=p.omaFoto?'<img class="oma-photo" src="'+p.omaFoto+'" alt="Historisches Familienfoto">':'';const bg=p.omaHintergrund?'<img class="archiv-memory-bg" src="'+p.omaHintergrund+'" alt="" aria-hidden="true">':'';return '<article class="oma-archiv">'+bg+((p.titel==='Die Frau hinter Livia'||p.titel==='Die Menschen hinter Valaris')?'<h2 class="oma-title">'+escapeHTML(p.titel)+'</h2>':'')+(p.omaUntertitel?'<div class="oma-sub">'+escapeHTML(p.omaUntertitel)+'</div>':'')+photo+paras+'<div class="oma-ornament">❦</div></article>';}
  if(p&&p.type==='golden-flower')return '<div class="golden-flower" aria-label="Die Kalérix Lumina erscheint langsam in goldenen Linien"><div class="golden-reveal"><img alt="" src="'+goldenFlowerURI+'"></div></div>';
 
  if(p&&p.musik){const tracks=p.tracks.map(t=>'<a class="music-track" href="'+escapeHTML(t.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeHTML(t.song+' von '+t.artist+' auf Amazon Music öffnen')+'"><span class="music-note" aria-hidden="true">♫</span><span class="music-info"><span class="music-song">'+escapeHTML(t.song)+'</span><span class="music-artist">'+escapeHTML(t.artist)+'</span></span><span class="music-out" aria-hidden="true">↗</span></a>').join('');return '<div class="music-manuscript"><div class="music-sigil" aria-hidden="true">❦</div><h2 class="music-heading">Die Klänge hinter den Worten</h2><p class="music-subtitle">Manche Welten entstehen nicht aus Worten.<br>Sie beginnen mit einem Klang.</p><div class="music-rule"></div><div class="music-tracks">'+tracks+'</div><div class="music-foot">Ein Klick öffnet Amazon Music · Das Buch bleibt geöffnet</div></div>';}
