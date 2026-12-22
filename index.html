@@ -385,11 +385,14 @@
 .key-dove{z-index:1200}
 </style>
 <style>
-/* Rechtliche Links bleiben auch bei geschlossenem Buch erreichbar. */
-.book-legal{margin:22px auto 0;padding:9px 8px 0;color:#e3cda4;text-align:center;font:13px/1.5 Georgia,serif}
-.book-legal nav{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:3px}
-.book-legal a{color:#e9d0a2;text-decoration:underline;text-underline-offset:3px;padding:5px 3px}
-.book-legal a:hover,.book-legal a:focus-visible{color:#fff3d4;outline:1px solid #d5b16b;outline-offset:3px}
+/* Rechtliche Links beim geschlossenen und geöffneten Buch fest sichtbar. */
+.stage{padding-bottom:calc(68px + env(safe-area-inset-bottom, 0px))}
+.book-legal{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;padding:4px 10px calc(4px + env(safe-area-inset-bottom, 0px));box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:14px;background:#1f1510;border-top:1px solid #8a6743;color:#e3cda4;text-align:center;font:13px/1.35 Georgia,serif}
+.book-legal nav{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:nowrap}
+.book-legal a{display:inline-block;color:#fff0ce;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}
+.book-legal a:hover,.book-legal a:focus-visible{color:#fff3d4;outline:1px solid #d5b16b;outline-offset:2px}
+@media(max-width:420px){.book-legal{font-size:12px;gap:8px;padding-left:4px;padding-right:4px}.book-legal nav{gap:5px}}
+@media(max-width:320px){.book-legal{flex-wrap:wrap;gap:0}.book-legal a{padding:5px 4px}.stage{padding-bottom:82px}}
 </style>
 </head>
 <body>
