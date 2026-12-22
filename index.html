@@ -384,6 +384,13 @@
 .key-mail-status[data-state="success"]{color:#345320}
 .key-dove{z-index:1200}
 </style>
+<style>
+/* Rechtliche Links bleiben auch bei geschlossenem Buch erreichbar. */
+.book-legal{margin:22px auto 0;padding:9px 8px 0;color:#e3cda4;text-align:center;font:13px/1.5 Georgia,serif}
+.book-legal nav{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:3px}
+.book-legal a{color:#e9d0a2;text-decoration:underline;text-underline-offset:3px;padding:5px 3px}
+.book-legal a:hover,.book-legal a:focus-visible{color:#fff3d4;outline:1px solid #d5b16b;outline-offset:3px}
+</style>
 </head>
 <body>
 <main class="stage">
@@ -403,6 +410,14 @@
 </div>
 <p class="hint" id="hint">Berühre das Buch …</p>
 <button class="reset" id="reset" hidden>Buch schließen</button><button class="toc-button" id="toc" hidden>Inhaltsverzeichnis</button>
+<footer class="book-legal" aria-label="Rechtliche Informationen">
+ <span>© 2026 Biggi Kraus</span>
+ <nav aria-label="Rechtliche Links">
+  <a href="https://biggisbuchwelt.wordpress.com/impressum/" target="_blank" rel="noopener noreferrer">Impressum</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://biggisbuchwelt.wordpress.com/datenschutzerklarung/" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+ </nav>
+</footer>
 </main>
 <div class="letter-overlay" id="letterOverlay" hidden role="dialog" aria-modal="true" aria-label="Sabinas Brief an Livia"><article class="letter-sheet"><header class="letter-top"><span>Ein letzter Brief von Sabina</span><button type="button" class="letter-close" id="closeLetter" aria-label="Brief schließen">×</button></header><div class="letter-body" id="letterBody"><p>Mein geliebtes Kind,</p><p>manchmal frage ich mich, ob es nicht besser gewesen wäre, wenn Vórum uns niemals ein Kind geschenkt hätte.</p><p>Oder wenigstens einen Sohn.</p><p>Wie oft habe ich mir gewünscht, du wärst als Junge zur Welt gekommen. Dein Vater hätte dich mit Stolz betrachtet, statt in dir eine Enttäuschung zu sehen. Vielleicht hätte er dich geliebt. Vielleicht hätte er dich wenigstens verschont.</p><p>Vergib mir diesen Gedanken, Livia. Nicht, weil ich mir jemals ein anderes Kind gewünscht hätte, sondern weil ich dir ein anderes Leben gewünscht habe.</p><p>Als ich dich zum ersten Mal in meinen Armen hielt, glaubte ich, Vórum hätte mir endlich Gnade erwiesen. Heute weiß ich, dass er mich nur verhöhnt hat.</p><p>Die Liebe zu dir hat mich schwach gemacht, mein Kind.</p><p>Solange ich nur um mein eigenes Leben fürchten musste, konnte ich alles ertragen. Doch dann kamst du, und plötzlich hatte ich mehr zu verlieren als mein Leben.</p><p>Ich war bereit, für dich zu sterben. Aber mein Tod hätte dich schutzlos bei ihm zurückgelassen.</p><p>Also musste er sterben.</p><p>Ich war es, Livia. Ich habe deinen Vater vergiftet. Wissend, dass du es wohl nie verstehen würdest.</p><p>Ich hatte gehofft, mit seinem Tod würde endlich Frieden einkehren. Doch in deinen Augen fand ich nur Trauer und Wut. Ich hatte dir deinen Vater genommen, ohne dir jemals erklären zu können, weshalb.</p><p>Verzeih mir mein Schweigen.</p><p>Du bist so viel stärker geworden, als ich es jemals sein konnte. Ich habe deinen Weg verfolgt, voller Stolz und zugleich voller Schmerz darüber, dass ich ihn nicht an deiner Seite gehen durfte.</p><p>Nun bleibt mir nicht mehr viel Zeit.</p><p>Ich bin krank, mein Kind. Die Heiler können nichts mehr für mich tun. Sie geben mir nur noch wenige Wochen.</p><p>Und während ich diese Zeilen schreibe, fürchte ich nichts so sehr wie den Gedanken, diese Welt verlassen zu müssen, ohne dich noch einmal gesehen zu haben.</p><p>Ich weiß, dass ich kein Recht habe, dich darum zu bitten.</p><p>Aber wenn dein Herz noch einen einzigen Augenblick Gnade für mich aufbringen kann, dann komm zu mir.</p><p>Lass mich dich noch einmal in meinen Armen halten. Nicht als die Frau, zu der du geworden bist. Nur als meine Tochter.</p><p>Und wenn du nicht kommen kannst, dann befolge wenigstens diesen letzten Rat.</p><p>Lass dich von der Liebe niemals so blind machen wie mich. Mögest du niemals vor der Wahl stehen, einen geliebten Menschen zu verlieren oder für ihn etwas Unverzeihliches zu tun.</p><p>Du warst niemals mein Fehler, Livia. Du warst das einzig Gute in meinem Leben.</p><p>Deine dich ewig liebende Mutter</p><p>Sabina</p></div></article></div>
 <div class="gate-overlay" id="gateOverlay" hidden>
@@ -426,7 +441,7 @@
     <label for="keyMailEmail">Deine E-Mail-Adresse
      <input id="keyMailEmail" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="name@beispiel.de">
     </label>
-    <p class="key-mail-privacy">Die Adresse wird zur Zusendung des Schlüssels über EmailJS und Gmail verarbeitet, nicht zur Newsletter-Anmeldung. Zum Spamschutz wird Google reCAPTCHA verwendet. <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">EmailJS-Datenschutz</a> · <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Google-Datenschutz</a> · <a href="https://policies.google.com/terms?hl=de" target="_blank" rel="noopener noreferrer">Google-Nutzungsbedingungen</a></p>
+    <p class="key-mail-privacy">Die Adresse wird zur Zusendung des Schlüssels über EmailJS und Gmail verarbeitet, nicht zur Newsletter-Anmeldung. <a href="https://biggisbuchwelt.wordpress.com/datenschutzerklarung/" target="_blank" rel="noopener noreferrer">Unsere Datenschutzerklärung</a>. Zum Spamschutz wird Google reCAPTCHA verwendet. <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">EmailJS-Datenschutz</a> · <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Google-Datenschutz</a> · <a href="https://policies.google.com/terms?hl=de" target="_blank" rel="noopener noreferrer">Google-Nutzungsbedingungen</a></p>
     <div id="keyCaptcha" class="key-captcha" aria-label="Sicherheitsprüfung"><span>Die Sicherheitsprüfung wird geladen …</span></div>
     <button class="newsletter-button" type="submit" id="keyMailSubmit" disabled>Schlüssel senden</button>
     <p class="key-mail-status" id="keyMailStatus" role="status" aria-live="polite"></p>
@@ -621,7 +636,7 @@ function pageHTML(index){
  <h3>Setze deine Reise auf einem anderen Gerät fort …</h3>
  <p>Sende dir den Schlüssel zu diesem Buch per E-Mail und öffne es später auf deinem Computer.</p>
  <button type="button" class="newsletter-button key-send" data-send-key>Mir den Schlüssel zusenden</button>
- <p class="key-help">Direkter Versand an deine E-Mail-Adresse. Im Formular wird Google reCAPTCHA zur Sicherheitsprüfung geladen.</p>
+ <p class="key-help">Direkter Versand an deine E-Mail-Adresse. Im Formular wird Google reCAPTCHA zur Sicherheitsprüfung geladen. <a href="https://biggisbuchwelt.wordpress.com/datenschutzerklarung/" target="_blank" rel="noopener noreferrer">Datenschutz</a></p>
  <div class="key-fairness">
  <h3>Eine kleine Bitte von Herzen …</h3>
  <p>Sei fair und teile den Zugang zu dieser Welt sowie ihre verborgenen Inhalte nicht mit Dritten.</p>
